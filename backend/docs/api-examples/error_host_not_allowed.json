@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "host_not_allowed",
+    "message": "The Host header is not allowed. This API only answers requests addressed to its own loopback address.",
+    "details": {},
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

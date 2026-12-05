@@ -1,0 +1,68 @@
+{
+  "provenance": "Recorded from the real CodeGuard static analyzer on an intentionally unsafe sample. No AI inference.",
+  "version": "0.1.0",
+  "recorded": "2026-12-04",
+  "files": 1,
+  "findings": [
+    {
+      "title": "Use of eval()",
+      "severity": "HIGH",
+      "category": "Security",
+      "file_path": "sample.py",
+      "start_line": 5,
+      "end_line": 5,
+      "explanation": "eval()/exec() run arbitrary Python code built at runtime. Static pattern finding: it flags a risky construct and does not prove the issue is exploitable.",
+      "recommendation": "Avoid eval/exec; use ast.literal_eval for literals or an explicit dispatch table.",
+      "impact": "If any part of the string is attacker-influenced, this is arbitrary code execution.",
+      "source": "static",
+      "confidence_kind": "rule_estimate",
+      "rule_id": "PY-SEC-EVAL",
+      "code_excerpt": "    return eval(expression)"
+    },
+    {
+      "title": "subprocess popen with shell equals true (B602)",
+      "severity": "HIGH",
+      "category": "Security",
+      "file_path": "sample.py",
+      "start_line": 8,
+      "end_line": 8,
+      "explanation": "subprocess call with shell=True identified, security issue. Reported by Bandit (static pattern match, not proof of exploitability).",
+      "recommendation": "https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html",
+      "impact": "See the Bandit documentation for this test.",
+      "source": "static",
+      "confidence_kind": "rule_estimate",
+      "rule_id": "bandit:B602",
+      "code_excerpt": "7 def run_command(command):\n8     return subprocess.check_output(command, shell=True)\n9"
+    },
+    {
+      "title": "hashlib (B324)",
+      "severity": "HIGH",
+      "category": "Security",
+      "file_path": "sample.py",
+      "start_line": 11,
+      "end_line": 11,
+      "explanation": "Use of weak MD5 hash for security. Consider usedforsecurity=False Reported by Bandit (static pattern match, not proof of exploitability).",
+      "recommendation": "https://bandit.readthedocs.io/en/1.9.4/plugins/b324_hashlib.html",
+      "impact": "See the Bandit documentation for this test.",
+      "source": "static",
+      "confidence_kind": "rule_estimate",
+      "rule_id": "bandit:B324",
+      "code_excerpt": "10 def password_digest(password):\n11     return hashlib.md5(password.encode()).hexdigest()"
+    },
+    {
+      "title": "blacklist (B404)",
+      "severity": "LOW",
+      "category": "Security",
+      "file_path": "sample.py",
+      "start_line": 2,
+      "end_line": 2,
+      "explanation": "Consider possible security implications associated with the subprocess module. Reported by Bandit (static pattern match, not proof of exploitability).",
+      "recommendation": "https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess",
+      "impact": "See the Bandit documentation for this test.",
+      "source": "static",
+      "confidence_kind": "rule_estimate",
+      "rule_id": "bandit:B404",
+      "code_excerpt": "1 import hashlib\n2 import subprocess\n3"
+    }
+  ]
+}

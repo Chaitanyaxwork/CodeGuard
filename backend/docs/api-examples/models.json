@@ -1,0 +1,19 @@
+{
+  "provider": "ollama",
+  "provider_available": true,
+  "selected_model": "qwen2.5-coder:3b",
+  "models": [
+    {
+      "id": "qwen2.5-coder:3b",
+      "display_name": "qwen2.5-coder (3B)",
+      "provider": "ollama",
+      "size_bytes": 123,
+      "parameter_size": "3B",
+      "quantization": "Q4_K_M",
+      "available": true,
+      "selected": true
+    }
+  ],
+  "problems": [],
+  "setup_instructions": []
+}

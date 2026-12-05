@@ -1,0 +1,41 @@
+{
+  "name": "codeguard-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite --config vite.dashboard.config.ts",
+    "dev:local": "vite --config vite.dashboard.config.ts",
+    "dev:marketing": "node scripts/prepare-site.mjs && vite --config vite.marketing.config.ts",
+    "dev:marketing:local": "vite --config vite.marketing.config.ts --host 127.0.0.1 --port 3001",
+    "build": "pnpm build:dashboard && pnpm build:marketing",
+    "build:dashboard": "node scripts/prepare-site.mjs && vite build --config vite.dashboard.config.ts",
+    "build:marketing": "node scripts/prepare-site.mjs && vite build --config vite.marketing.config.ts",
+    "preview:dashboard": "vite preview --config vite.dashboard.config.ts --host 127.0.0.1 --port 4173",
+    "preview:marketing": "vite preview --config vite.marketing.config.ts --host 127.0.0.1 --port 4174",
+    "test": "vitest run --config vitest.config.ts",
+    "typecheck": "tsc --noEmit",
+    "prepare:site": "node scripts/prepare-site.mjs",
+    "check:public": "node scripts/check-public.mjs",
+    "test:public": "node scripts/test-public-config.mjs",
+    "test:browser": "node --test scripts/test-browser-scanner.mjs scripts/test-browser-ui.mjs"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "@fontsource/inter": "^5.2.6",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.1.0",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^3.2.7"
+  }
+}

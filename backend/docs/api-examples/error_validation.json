@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "validation_error",
+    "message": "Invalid 'mode': must be one of full, git_diff, git_staged",
+    "details": {
+      "field": "mode"
+    },
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "confirmation_required",
+    "message": "Applying a fix requires explicit approval: send \"confirm\": true.",
+    "details": {},
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

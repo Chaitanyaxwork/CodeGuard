@@ -1,0 +1,24 @@
+{
+  "scan_id": "sc_0123456789abcdef",
+  "finding_id": "sc_0123456789abcdef~CG-D7F394609C",
+  "file_path": "vulnerable.py",
+  "language": "python",
+  "original_code": "return eval(expr)",
+  "replacement_code": "return ast.literal_eval(expr)",
+  "explanation": "literal_eval only parses literals",
+  "plan_id": "plan_Xk3Qm9TnR2vL8wYb",
+  "unified_diff": "--- a/vulnerable.py\n+++ b/vulnerable.py\n@@ -28,7 +28,7 @@\n \n \n def calc(expr):\n-    return eval(expr)\n+    return ast.literal_eval(expr)\n \n \n @app.route(\"/download\")",
+  "expires_at": "2026-01-01T12:00:00Z",
+  "validation": {
+    "status": "valid",
+    "reason": "",
+    "checked_at": "2026-01-01T12:00:00Z",
+    "file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "expected_impact": {
+    "expected_benefit": "no code execution",
+    "compatibility_notes": "rejects non-literal expressions",
+    "lines_added": 1,
+    "lines_removed": 1
+  }
+}

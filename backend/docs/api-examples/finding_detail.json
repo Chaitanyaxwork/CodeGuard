@@ -1,0 +1,82 @@
+{
+  "id": "sc_0123456789abcdef~CG-CFC29D2988",
+  "scan_id": "sc_0123456789abcdef",
+  "title": "Hardcoded credential",
+  "severity": "HIGH",
+  "category": "Security",
+  "category_id": "security",
+  "source": "static",
+  "evidence_type": "static_pattern",
+  "language": "python",
+  "file_path": "vulnerable.py",
+  "start_line": 9,
+  "end_line": 9,
+  "code_excerpt": "DB_PASSWORD = \"[REDACTED]\"",
+  "confidence": 0.55,
+  "confidence_kind": "rule_estimate",
+  "explanation": "A secret-looking name is assigned a literal string value. Variable/key: 'DB_PASSWORD'. Static pattern finding: it flags a risky construct and does not prove the issue is exploitable.",
+  "impact": "Anyone with repository access obtains the credential; rotation requires a code change.",
+  "conditions": "May be a false positive for test fixtures or placeholder values.",
+  "recommendation": "Load secrets from environment variables or a secret manager and rotate the exposed value.",
+  "rule_id": "PY-SEC-HARDCODED-CREDENTIAL",
+  "references": [
+    "CWE-798"
+  ],
+  "corroborated_by": [],
+  "notes": [],
+  "assessment": "Static pattern match — indicates a risky construct, not proven exploitability",
+  "has_suggested_patch": false,
+  "suggested_patch": null,
+  "context": {
+    "source": "live_file",
+    "start_line": 4,
+    "stale": false,
+    "note": "",
+    "lines": [
+      {
+        "number": 4,
+        "text": "import subprocess"
+      },
+      {
+        "number": 5,
+        "text": "import yaml"
+      },
+      {
+        "number": 6,
+        "text": "from flask import Flask, request"
+      },
+      {
+        "number": 7,
+        "text": ""
+      },
+      {
+        "number": 8,
+        "text": "app = Flask(__name__)"
+      },
+      {
+        "number": 9,
+        "text": "DB_PASSWORD = \"[REDACTED]\""
+      },
+      {
+        "number": 10,
+        "text": ""
+      },
+      {
+        "number": 11,
+        "text": ""
+      },
+      {
+        "number": 12,
+        "text": "def run_user_command(cmd):"
+      },
+      {
+        "number": 13,
+        "text": "    os.system(\"echo \" + cmd)"
+      },
+      {
+        "number": 14,
+        "text": "    subprocess.run(cmd, shell=True)"
+      }
+    ]
+  }
+}

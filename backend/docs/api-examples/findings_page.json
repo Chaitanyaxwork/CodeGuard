@@ -1,0 +1,68 @@
+{
+  "items": [
+    {
+      "id": "sc_0123456789abcdef~CG-CFC29D2988",
+      "scan_id": "sc_0123456789abcdef",
+      "title": "Hardcoded credential",
+      "severity": "HIGH",
+      "category": "Security",
+      "category_id": "security",
+      "source": "static",
+      "evidence_type": "static_pattern",
+      "language": "python",
+      "file_path": "vulnerable.py",
+      "start_line": 9,
+      "end_line": 9,
+      "code_excerpt": "DB_PASSWORD = \"[REDACTED]\"",
+      "confidence": 0.55,
+      "confidence_kind": "rule_estimate",
+      "explanation": "A secret-looking name is assigned a literal string value. Variable/key: 'DB_PASSWORD'. Static pattern finding: it flags a risky construct and does not prove the issue is exploitable.",
+      "impact": "Anyone with repository access obtains the credential; rotation requires a code change.",
+      "conditions": "May be a false positive for test fixtures or placeholder values.",
+      "recommendation": "Load secrets from environment variables or a secret manager and rotate the exposed value.",
+      "rule_id": "PY-SEC-HARDCODED-CREDENTIAL",
+      "references": [
+        "CWE-798"
+      ],
+      "corroborated_by": [],
+      "notes": [],
+      "assessment": "Static pattern match — indicates a risky construct, not proven exploitability",
+      "has_suggested_patch": false,
+      "suggested_patch": null
+    },
+    {
+      "id": "sc_0123456789abcdef~CG-ADEEBFF51C",
+      "scan_id": "sc_0123456789abcdef",
+      "title": "os.system() with dynamic command",
+      "severity": "HIGH",
+      "category": "Security",
+      "category_id": "security",
+      "source": "static",
+      "evidence_type": "static_pattern",
+      "language": "python",
+      "file_path": "vulnerable.py",
+      "start_line": 13,
+      "end_line": 13,
+      "code_excerpt": "    os.system(\"echo \" + cmd)",
+      "confidence": 0.6,
+      "confidence_kind": "rule_estimate",
+      "explanation": "os.system/os.popen pass a single string to the shell. Static pattern finding: it flags a risky construct and does not prove the issue is exploitable.",
+      "impact": "Shell metacharacters in dynamic parts allow command injection.",
+      "conditions": "Exploitable only if untrusted data reaches the command string.",
+      "recommendation": "Use subprocess.run([...], shell=False) with an argument list, and validate inputs.",
+      "rule_id": "PY-SEC-OS-COMMAND",
+      "references": [
+        "CWE-78"
+      ],
+      "corroborated_by": [],
+      "notes": [],
+      "assessment": "Static pattern match — indicates a risky construct, not proven exploitability",
+      "has_suggested_patch": false,
+      "suggested_patch": null
+    }
+  ],
+  "total": 13,
+  "page": 1,
+  "page_size": 2,
+  "pages": 7
+}

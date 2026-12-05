@@ -1,0 +1,37 @@
+import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const config=JSON.parse(await readFile(path.join(root,'release.config.json'),'utf8'));
+for(const [field,env] of Object.entries({siteUrl:'CODEGUARD_SITE_URL',repositoryUrl:'CODEGUARD_REPOSITORY_URL',sourceArchiveUrl:'CODEGUARD_RELEASE_URL',sourceArchiveSha256:'CODEGUARD_RELEASE_SHA256',releaseDate:'CODEGUARD_RELEASE_DATE',releaseNotesUrl:'CODEGUARD_RELEASE_NOTES_URL'}))if(process.env[env])config[field]=process.env[env];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const key of ['siteUrl','repositoryUrl','sourceArchiveUrl','releaseNotesUrl'])if(config[key]){
+ const u=new URL(config[key]);if(u.protocol!=='https:'||u.username||u.password||['localhost','127.0.0.1','::1','[::1]'].includes(u.hostname))throw new Error(`${key} must be a real public HTTPS URL without credentials`);
+ if(key==='siteUrl'&&(u.pathname!=='/'||u.search||u.hash))throw new Error('siteUrl must be an origin, without a subpath, query or fragment');
+}
+if(config.sourceArchiveUrl&&!/^[a-f0-9]{64}$/i.test(config.sourceArchiveSha256))throw new Error('A release URL requires its actual SHA-256 checksum');
+if(config.releaseDate&&(!/^\d{4}-\d{2}-\d{2}$/.test(config.releaseDate)||new Date(config.releaseDate).toISOString().slice(0,10)!==config.releaseDate))throw new Error('releaseDate must be YYYY-MM-DD');
+const site=config.siteUrl.replace(/\/$/,'');
+for(const target of ['dashboard/public','marketing/public']){
+ await mkdir(path.join(root,target,'brand'),{recursive:true});
+ await cp(path.join(root,'brand'),path.join(root,target,'brand'),{recursive:true});
+ await cp(path.join(root,'brand/favicon.svg'),path.join(root,target,'favicon.svg'));
+}
+const pages=[['index.html','Home','Private code reviews on your machine. Local AI and deterministic analysis with changes you approve.'],['downloads/index.html','Downloads','Install CodeGuard locally. Source distribution, platform verification status, prerequisites and first-scan instructions.'],['docs/index.html','Documentation','Learn the CodeGuard workflow: local scanning, model setup, findings, patch approval and exports.'],['privacy/index.html','Privacy','How CodeGuard keeps source analysis, model inference and scan history on your own machine.'],['scan/index.html','Browser scanner','Scan selected source files on your device with browser-only static checks. No installation or uploads.'],['demo/index.html','Browser demo','Explore recorded CodeGuard findings in your browser. No uploads, scans, AI or local API connections.'],['404.html','Page not found','Find CodeGuard product information and installation guides.']];
+const nav='<a href="/">Home</a><a href="/#features">Features</a><a href="/#how-it-works">How It Works</a><a href="/scan/">Scan files</a><a href="/demo/">Demo</a><a href="/downloads/">Downloads</a><a href="/docs/">Documentation</a><a href="/privacy/">Privacy</a>';
+const brand='<img src="/brand/codeguard-mark.svg" width="40" height="40" alt=""/><span>CODEGUARD</span>';
+for(const [file,title,description] of pages){
+ const body=await readFile(path.join(root,'marketing/templates',file==='index.html'?'home.html':file==='404.html'?'404.html':file.split('/')[0]+'.html'),'utf8');
+ const pagePath=file==='index.html'?'/':'/'+file.replace('index.html','');
+ const canonical=site?`<link rel="canonical" href="${esc(site+pagePath)}"/><meta property="og:url" content="${esc(site+pagePath)}"/>`:'';
+ const image=site?`${site}/brand/codeguard-og-image.png`:'/brand/codeguard-og-image.png';
+ const release=config.sourceArchiveUrl?`<a class="button" href="${esc(config.sourceArchiveUrl)}">Download source · ${esc(config.productVersion)}</a><p class="checksum">SHA-256 <code>${esc(config.sourceArchiveSha256)}</code></p>`:'<p class="release-notice"><strong>Public download coming soon.</strong> The source release is being prepared. Installation instructions are available below; a verified archive link will appear here when published.</p>';
+ const repo=config.repositoryUrl?`<a href="${esc(config.repositoryUrl)}">GitHub / source repository</a>`:'';
+ const notes=config.releaseNotesUrl?`<a href="${esc(config.releaseNotesUrl)}">Release notes</a>`:'';
+ const html=`<!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#226B56"/><title>${esc(title==='Home'?'CodeGuard — Your code. Your machine. Your AI reviewer.':title+' — CodeGuard')}</title><meta name="description" content="${esc(description)}"/><meta property="og:type" content="website"/><meta property="og:site_name" content="CodeGuard"/><meta property="og:title" content="${esc(title==='Home'?'Your code. Your machine. Your AI reviewer.':title+' — CodeGuard')}"/><meta property="og:description" content="${esc(description)}"/><meta property="og:image" content="${esc(image)}"/><meta property="og:image:alt" content="CodeGuard shield and code emblem. Your code. Your machine. Your AI reviewer."/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta name="twitter:card" content="summary_large_image"/>${canonical}<link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="stylesheet" href="/styles.css"/></head><body><a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="/" aria-label="CodeGuard home">${brand}</a><nav class="desktop-nav" aria-label="Main navigation">${nav}</nav><a class="button small header-cta" href="/downloads/#get-started">Get Started</a><details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">${nav}<a href="/downloads/#get-started">Get Started</a></nav></details></header><main id="main">${body.replaceAll('{{RELEASE}}',release).replaceAll('{{VERSION}}',esc(config.productVersion)).replaceAll('{{RELEASE_DATE}}',esc(config.releaseDate??'Not yet published')).replaceAll('{{REPOSITORY}}',repo).replaceAll('{{RELEASE_NOTES}}',notes)}</main><footer><div><a class="brand" href="/">${brand}</a><p>Local AI code review &amp; security linting.<br/>Your code. Your machine. Your AI reviewer.</p><small>Version ${esc(config.productVersion)} · Independent local installations</small></div><nav aria-label="Footer navigation"><a href="/#features">Features</a><a href="/docs/">Documentation</a><a href="/downloads/#get-started">Installation</a><a href="/privacy/">Privacy</a>${repo}</nav></footer></body></html>`;
+ const output=path.join(root,'marketing',file);await mkdir(path.dirname(output),{recursive:true});await writeFile(output,html);
+}
+await writeFile(path.join(root,'marketing/public/robots.txt'),`User-agent: *\nAllow: /\n${site?`Sitemap: ${site}/sitemap.xml\n`:''}`);
+const sitemap=path.join(root,'marketing/public/sitemap.xml');
+if(site)await writeFile(sitemap,'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+pages.filter(([f])=>f!=='404.html').map(([f])=>`<url><loc>${esc(site+(f==='index.html'?'/':'/'+f.replace('index.html','')))}</loc></url>`).join('')+'</urlset>');else await rm(sitemap,{force:true});
+console.log('Prepared shared brand and 6 static pages plus a 404. Public release '+(config.sourceArchiveUrl?'configured.':'not yet configured; no download link emitted.'));

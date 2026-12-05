@@ -1,0 +1,8 @@
+{
+  "error": {
+    "code": "invalid_token",
+    "message": "A valid API token is required for this request. Obtain one with POST /api/v1/session/bootstrap and send it in the X-CodeGuard-Token header.",
+    "details": {},
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "token": "<per-launch token, ~43 URL-safe characters>",
+  "expires_at": "2026-01-01T12:00:00Z",
+  "ttl_seconds": 1800,
+  "header": "X-CodeGuard-Token",
+  "bootstrap_header": "X-CodeGuard-Client"
+}

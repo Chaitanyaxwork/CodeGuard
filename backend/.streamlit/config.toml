@@ -1,0 +1,13 @@
+# Privacy-first Streamlit defaults for CodeGuard.
+[server]
+address = "127.0.0.1"      # never listen on the public network by default
+headless = false
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false   # no telemetry
+
+[theme]
+primaryColor = "#2563eb"
+font = "sans serif"
+# base is intentionally unset so the dashboard follows the viewer's light/dark setting.

@@ -1,0 +1,16 @@
+{
+  "error": {
+    "code": "model_not_installed",
+    "message": "Model 'ghost:1b' is not installed locally. CodeGuard never downloads models for you.",
+    "details": {
+      "setup_instructions": [
+        "Install the model yourself (CodeGuard never downloads models):  ollama pull ghost:1b",
+        "Or run without AI:  codeguard scan <path> --no-ai"
+      ],
+      "problems": [
+        "Model 'ghost:1b' is not installed."
+      ]
+    },
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

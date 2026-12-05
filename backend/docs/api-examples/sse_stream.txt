@@ -1,0 +1,26 @@
+id: 3
+event: scan.started
+data: {"seq":3,"type":"scan.started","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"initializing","data":{"mode":"full","ai_enabled":true,"model":"qwen2.5-coder:3b"}}
+
+id: 4
+event: scan.files_discovered
+data: {"seq":4,"type":"scan.files_discovered","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"initializing","data":{"files_discovered":6}}
+
+id: 7
+event: scan.ai_progress
+data: {"seq":7,"type":"scan.ai_progress","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"analyzing","data":{"file":"Vulnerable.java","chunk":1,"chunks_in_file":1}}
+
+id: 8
+event: scan.static_progress
+data: {"seq":8,"type":"scan.static_progress","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"analyzing","data":{"files_completed":1,"files_total":6,"file":"Vulnerable.java"}}
+
+id: 9
+event: scan.static_progress
+data: {"seq":9,"type":"scan.static_progress","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"analyzing","data":{"files_completed":6,"files_total":6,"file":"vulnerable.py"}}
+
+id: 11
+event: scan.findings_generated
+data: {"seq":11,"type":"scan.findings_generated","scan_id":"sc_0123456789abcdef","timestamp":"2026-01-01T12:00:00Z","stage":"generating_findings","data":{"findings_count":30,"severity_counts":{"CRITICAL":1,"HIGH":16,"MEDIUM":9,"LOW":0,"INFO":4}}}
+
+: keep-alive
+

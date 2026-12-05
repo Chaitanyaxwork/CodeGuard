@@ -1,0 +1,10 @@
+{
+  "error": {
+    "code": "target_not_authorized",
+    "message": "The target is outside the scan roots authorised when the backend was started (see `codeguard serve --allow-root`).",
+    "details": {
+      "field": "target_path"
+    },
+    "request_id": "3f9c2a7e1b4d5a60"
+  }
+}

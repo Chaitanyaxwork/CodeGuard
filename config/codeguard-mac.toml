@@ -1,0 +1,8 @@
+# Resource-conscious starting configuration. No models are automatically downloaded.
+[codeguard]
+model = "qwen2.5-coder:3b"
+ollama_host = "http://127.0.0.1:11434"
+num_ctx = 2048
+chunk_max_lines = 120
+inference_timeout_s = 180
+use_bandit = true

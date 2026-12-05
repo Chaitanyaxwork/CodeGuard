@@ -1,0 +1,32 @@
+{
+  "python_version": "3.12.3",
+  "os": {
+    "system": "Darwin",
+    "release": "23.0.0",
+    "machine": "arm64"
+  },
+  "codeguard_version": "0.1.0",
+  "api_version": "v1",
+  "ollama": {
+    "installed": false,
+    "service_running": true,
+    "version": "0.0-fake",
+    "host": "http://127.0.0.1:45219"
+  },
+  "runtime": {
+    "provider": "ollama",
+    "model": "qwen2.5-coder:3b",
+    "model_available": true,
+    "problems": [],
+    "setup_instructions": []
+  },
+  "hardware": {
+    "cpu_count": 8,
+    "cpu_model": "Example CPU @ 3.00GHz",
+    "memory_total_bytes": 17179869184,
+    "memory_available_bytes": 9663676416,
+    "gpus": [],
+    "gpu_detection": "not_detected"
+  },
+  "filesystem_safety": "descriptor-anchored (openat-style, race-free against symlink swaps)"
+}

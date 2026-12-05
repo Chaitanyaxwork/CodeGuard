@@ -1,0 +1,82 @@
+{
+  "events": [
+    {
+      "seq": 3,
+      "type": "scan.started",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "initializing",
+      "data": {
+        "mode": "full",
+        "ai_enabled": true,
+        "model": "qwen2.5-coder:3b"
+      }
+    },
+    {
+      "seq": 4,
+      "type": "scan.files_discovered",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "initializing",
+      "data": {
+        "files_discovered": 6
+      }
+    },
+    {
+      "seq": 7,
+      "type": "scan.ai_progress",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "analyzing",
+      "data": {
+        "file": "Vulnerable.java",
+        "chunk": 1,
+        "chunks_in_file": 1
+      }
+    },
+    {
+      "seq": 8,
+      "type": "scan.static_progress",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "analyzing",
+      "data": {
+        "files_completed": 1,
+        "files_total": 6,
+        "file": "Vulnerable.java"
+      }
+    },
+    {
+      "seq": 9,
+      "type": "scan.static_progress",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "analyzing",
+      "data": {
+        "files_completed": 6,
+        "files_total": 6,
+        "file": "vulnerable.py"
+      }
+    },
+    {
+      "seq": 11,
+      "type": "scan.findings_generated",
+      "scan_id": "sc_0123456789abcdef",
+      "timestamp": "2026-01-01T12:00:00Z",
+      "stage": "generating_findings",
+      "data": {
+        "findings_count": 30,
+        "severity_counts": {
+          "CRITICAL": 1,
+          "HIGH": 16,
+          "MEDIUM": 9,
+          "LOW": 0,
+          "INFO": 4
+        }
+      }
+    }
+  ],
+  "last_seq": 12,
+  "status": "completed",
+  "missed_events": false
+}

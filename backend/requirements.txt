@@ -1,0 +1,9 @@
+# Runtime (CLI). The scanning engine itself needs only the Python standard library.
+typer>=0.12
+rich>=13.7
+# Optional extras — install what you need:
+#   streamlit>=1.35        # local dashboard      (pip install -e ".[dashboard]")
+#   fastapi, uvicorn, pydantic  # local web API for the React frontend (pip install -e ".[api]")
+#   bandit>=1.7            # extra Python rules   (pip install -e ".[bandit]")
+#   llama-cpp-python       # alternative backend  (pip install -e ".[llama-cpp]")
+# Development: pytest>=8, mypy, ruff              (pip install -e ".[dev]")
